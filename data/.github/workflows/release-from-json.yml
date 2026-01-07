@@ -1,0 +1,20 @@
+name: Create release from data/version.json
+on:
+  push:
+    tags:
+      - 'v*'
+    paths:
+      - 'data/version.json'
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            data/version.json
+            MODA_FRESH_UPDATE.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
